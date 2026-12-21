@@ -39,8 +39,8 @@ export class LanguageService {
       ? 'Ezequiel Di Leo | Desarrollador Full-Stack y Frontend'
       : 'Ezequiel Di Leo | Full-Stack & Frontend Developer';
     const pageDescription = isSpanish
-      ? 'Desarrollador Full-Stack y Frontend especializado en Angular, TypeScript, Java/Spring y Node/NestJS. Más de 2 años construyendo aplicaciones empresariales escalables.'
-      : 'Full-Stack and Frontend developer specializing in Angular, TypeScript, Java/Spring, and Node/NestJS. Over 2 years building scalable enterprise applications.';
+      ? 'Desarrollador Full-Stack y Frontend especializado en Angular, TypeScript, Java/Spring y Node/NestJS. Más de 3 años construyendo aplicaciones empresariales escalables.'
+      : 'Full-Stack and Frontend developer specializing in Angular, TypeScript, Java/Spring, and Node/NestJS. Over 3 years building scalable enterprise applications.';
     this.currentLang.set(lang);
 
     this.translate.use(lang);

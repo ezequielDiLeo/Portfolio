@@ -6,7 +6,22 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--surface-muted);
+  background:
+    radial-gradient(circle at 18% 25%, rgba(59, 130, 246, 0.055), transparent 24rem),
+    linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+    var(--surface-muted);
+  background-size: auto, 48px 48px, 48px 48px, auto;
+}
+
+:host-context([data-theme='light']) .stack {
+  background:
+    radial-gradient(circle at 18% 25%, rgba(37, 99, 235, 0.18), transparent 24rem),
+    radial-gradient(circle at 82% 65%, rgba(14, 165, 233, 0.14), transparent 22rem),
+    linear-gradient(rgba(51, 65, 85, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 65, 85, 0.055) 1px, transparent 1px),
+    linear-gradient(135deg, #edf4fb 0%, #f8fafc 52%, #eaf2f8 100%);
+  background-size: auto, auto, 40px 40px, 40px 40px, auto;
 }
 
 .stack__matrix {
@@ -28,6 +43,12 @@
   color: #39ff6a;
   opacity: 0.2;
   mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+}
+
+:host-context([data-theme='light']) .stack__matrix-column {
+  color: #15803d;
+  opacity: 0.76;
+  text-shadow: 0 1px 10px rgba(21, 128, 61, 0.24);
 }
 
 .stack__matrix-track {
@@ -110,9 +131,24 @@
   white-space: nowrap;
 }
 
+:host-context([data-theme='light']) .stack__matrix-copy span {
+  display: block;
+  font-family: var(--font-mono);
+  color: #15803c62;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.50;
+  white-space: nowrap;
+}
+
 .stack__matrix-copy span:first-child {
   color: #b9ffcf;
   text-shadow: 0 0 8px rgba(57, 255, 106, 0.75);
+}
+
+:host-context([data-theme='light']) .stack__matrix-copy span:first-child {
+  color: #16653496;
+  text-shadow: 0 0 10px rgba(22, 163, 74, 0.205);
 }
 
 .stack > .container {

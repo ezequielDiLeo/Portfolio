@@ -2,35 +2,23 @@ import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
-  isDevMode
+  isDevMode,
+  inject
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withFetch } from '@angular/common/http';
 import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 
 // CUSTOM TRANSLATE LOADER
 export class JsonTranslateLoader implements TranslateLoader {
+  private readonly http = inject(HttpClient);
 
   getTranslation(lang: string): Observable<any> {
-    return new Observable(observer => {
-
-      fetch(`/i18n/${lang}.json`)
-        .then(res => res.json())
-        .then(json => {
-          observer.next(json);
-          observer.complete();
-        })
-        .catch(err => {
-          console.error('Error loading translations:', err);
-          observer.next({});
-          observer.complete();
-        });
-
-    });
+    return this.http.get(`/i18n/${lang}.json`);
   }
 }
 
@@ -41,7 +29,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes),
-    provideHttpClient(),
+    provideHttpClient(withFetch()),
 
     provideTranslateService({
       loader: {
